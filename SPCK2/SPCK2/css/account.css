@@ -424,3 +424,60 @@
         border-radius: 18px;
     }
 }
+
+
+/* NEWS MANAGEMENT — EDITORIAL MINIMAL DESIGN */
+:root {
+    --news-ink: #172033;
+    --news-muted: #687386;
+    --news-paper: #f7f8fa;
+    --news-surface: #ffffff;
+    --news-line: #e5e9ef;
+    --news-primary: #183b56;
+    --news-primary-hover: #102d43;
+    --news-accent: #b6423c;
+    --news-accent-soft: #fbefee;
+    --news-radius: 14px;
+    --news-shadow: 0 12px 34px rgba(23, 32, 51, .07);
+}
+
+/* Account menu and account selector */
+.account-widget { font-family: inherit; }
+.account-avatar-btn {
+    border: 2px solid #fff;
+    background: var(--news-primary);
+    box-shadow: 0 3px 12px rgba(23,32,51,.14);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.account-avatar-btn:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(23,32,51,.18); }
+.account-menu {
+    border: 1px solid var(--news-line);
+    border-radius: 13px;
+    box-shadow: 0 18px 48px rgba(23,32,51,.16);
+}
+.account-menu-head { background: var(--news-paper); }
+.account-menu-item { border-radius: 8px; color: var(--news-ink); }
+.account-menu-item:hover { background: #eef3f7; color: var(--news-primary); }
+.account-menu-item.danger:hover { background: var(--news-accent-soft); color: var(--news-accent); }
+.account-selector {
+    border: 1px solid var(--news-line);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(23,32,51,.2);
+}
+.account-selector h3 { color: var(--news-ink); letter-spacing: -.4px; }
+.account-selector-item { border-color: var(--news-line); border-radius: 11px; }
+.account-selector-item:hover, .account-selector-item.selected {
+    border-color: #9aafbf; background: #f2f6f9;
+}
+.account-selector-password:focus { border-color: var(--news-primary); box-shadow: 0 0 0 3px rgba(24,59,86,.1); }
+.account-selector-confirm { background: var(--news-primary); }
+.account-selector-confirm:hover { background: var(--news-primary-hover); }
+.account-selector-cancel { background: #eef1f4; color: #485467; }
+.welcome-account-card { border-color: var(--news-line); background: #f8fafb; }
+.welcome-account-card:hover { box-shadow: var(--news-shadow); }
+.welcome-account-avatar { background: var(--news-primary); }
+.welcome-next { border-color: #d9e2e9; background: #edf3f7; color: var(--news-primary); }
+.welcome-next:hover { background: #e2ebf1; color: var(--news-primary-hover); }
+@media (prefers-reduced-motion: reduce) {
+    .account-avatar-btn, .account-menu-item, .account-selector-item, .welcome-account-card, .welcome-next { transition: none; }
+}

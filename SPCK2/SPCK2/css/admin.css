@@ -202,3 +202,44 @@
         width: 100%;
     }
 }
+
+
+/* NEWS MANAGEMENT — EDITORIAL MINIMAL DESIGN */
+:root {
+    --news-ink: #172033;
+    --news-muted: #687386;
+    --news-paper: #f7f8fa;
+    --news-surface: #ffffff;
+    --news-line: #e5e9ef;
+    --news-primary: #183b56;
+    --news-primary-hover: #102d43;
+    --news-accent: #b6423c;
+    --news-accent-soft: #fbefee;
+    --news-radius: 14px;
+    --news-shadow: 0 12px 34px rgba(23, 32, 51, .07);
+}
+
+.admin-container { max-width: 1160px; margin: 38px auto; padding: 0 22px; }
+.admin-header { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--news-line); }
+.admin-header h1 { color: var(--news-ink); font-size: clamp(27px, 3vw, 34px); letter-spacing: -.8px; }
+.admin-header p { color: var(--news-muted); }
+.admin-post-card {
+    gap: 25px; padding: 20px; margin-bottom: 16px;
+    border: 1px solid var(--news-line); border-radius: var(--news-radius);
+    background: var(--news-surface); box-shadow: 0 4px 18px rgba(23,32,51,.045);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.admin-post-card:hover { border-color: #cbd6df; box-shadow: var(--news-shadow); transform: translateY(-2px); }
+.admin-post-image { width: 230px; min-width: 230px; }
+.admin-post-image img, .admin-no-image { height: 164px; border-radius: 9px; }
+.admin-post-content h3 { color: var(--news-ink); font-size: 21px; letter-spacing: -.35px; }
+.admin-post-status { background: #fff5df; color: #8a5a12; border-radius: 5px; font-weight: 700; }
+.admin-post-category, .admin-post-author, .admin-post-time { color: var(--news-muted); }
+.admin-post-text { background: var(--news-paper); border: 1px solid #edf0f3; border-radius: 9px; color: #455064; }
+.admin-empty { border-color: #cbd4dd; background: #fbfcfd; border-radius: var(--news-radius); }
+.admin-empty h4 { color: var(--news-ink); }
+@media (max-width: 768px) {
+    .admin-container { margin: 24px auto; padding: 0 14px; }
+    .admin-post-card { padding: 15px; }
+    .admin-post-image img, .admin-no-image { height: 205px; }
+}

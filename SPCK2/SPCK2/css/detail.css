@@ -120,3 +120,53 @@
         line-height: 1.8;
     }
 }
+
+
+/* NEWS MANAGEMENT — EDITORIAL MINIMAL DESIGN */
+:root {
+    --news-ink: #172033;
+    --news-muted: #687386;
+    --news-paper: #f7f8fa;
+    --news-surface: #ffffff;
+    --news-line: #e5e9ef;
+    --news-primary: #183b56;
+    --news-primary-hover: #102d43;
+    --news-accent: #b6423c;
+    --news-accent-soft: #fbefee;
+    --news-radius: 14px;
+    --news-shadow: 0 12px 34px rgba(23, 32, 51, .07);
+}
+
+.detail-page { min-height: calc(100vh - 56px); padding: 42px 20px 64px; background: var(--news-paper); }
+.detail-container {
+    max-width: 900px; padding: clamp(22px, 5vw, 54px);
+    border: 1px solid var(--news-line); border-radius: 12px;
+    box-shadow: 0 5px 24px rgba(23,32,51,.045);
+}
+.detail-category {
+    margin-bottom: 18px; padding: 5px 10px; border-radius: 4px;
+    background: var(--news-accent-soft); color: var(--news-accent);
+    font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+.detail-title {
+    margin-bottom: 20px; color: var(--news-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4.5vw, 43px); line-height: 1.18; letter-spacing: -.7px;
+}
+.detail-meta { gap: 8px 18px; padding-bottom: 20px; border-color: var(--news-line); color: var(--news-muted); }
+.detail-img { max-height: 540px; margin: 28px auto 32px; border-radius: 8px; }
+.detail-no-image { background: #edf0f3; color: var(--news-muted); border-radius: 8px; }
+.detail-content {
+    color: #303b4b; font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px; line-height: 1.85; white-space: pre-line;
+}
+.detail-content p { margin-bottom: 1.25em; }
+.detail-back { border-color: var(--news-line); }
+.detail-loading, .detail-error { color: var(--news-muted); }
+.detail-error h2 { color: var(--news-accent); }
+@media (max-width: 768px) {
+    .detail-page { padding: 20px 12px 40px; }
+    .detail-container { padding: 24px 19px; }
+    .detail-title { font-size: 29px; }
+    .detail-content { font-size: 17px; line-height: 1.8; }
+}

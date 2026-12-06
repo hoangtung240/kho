@@ -325,11 +325,6 @@ if (loginForm) {
     });
 }
 
-
-/* =========================================================
-   ĐI VỀ TRANG CHỦ KHI ĐÃ CÓ TÀI KHOẢN
-   ========================================================= */
-
 function goHomeWithAccountCheck(event) {
     if (event) {
         event.preventDefault();
@@ -345,11 +340,6 @@ function goHomeWithAccountCheck(event) {
 
     showAccountSelector(users, "index.html");
 }
-
-
-/* =========================================================
-   CHỌN TÀI KHOẢN
-   ========================================================= */
 
 function showAccountSelector(users, target) {
     closeAccountOverlay();
@@ -474,11 +464,6 @@ function showAccountSelector(users, target) {
 
     passwordInput.focus();
 }
-
-
-/* =========================================================
-   ĐÓNG BẢNG CHỌN TÀI KHOẢN
-   ========================================================= */
 
 function closeAccountOverlay() {
     document.querySelectorAll(".account-overlay").forEach(function (el) {

@@ -856,97 +856,71 @@ function initWelcomePage() {
 
     const users = getUsers();
     const current = getCurrentUser();
-
     const box = document.querySelector(".welcome-box");
-
     if (!box) return;
 
-    const old = document.querySelector(".welcome-accounts");
+    const oldAccounts = box.querySelector(".welcome-accounts");
+    if (oldAccounts) oldAccounts.remove();
 
-    if (old) {
-        old.remove();
-    }
-
-    const oldButtons = box.querySelector(".welcome-buttons");
-
-    if (oldButtons) {
-        oldButtons.style.display = "flex";
-    }
-
-    const accounts = document.createElement("div");
-
-    accounts.className = "welcome-accounts";
-
-    const currentLabel = document.createElement("p");
-
-    currentLabel.className = "welcome-current-label";
-
-    currentLabel.textContent = "Tài khoản đang sử dụng";
-
-    accounts.appendChild(currentLabel);
+    const heading = box.querySelector("h1");
+    const eyebrow = box.querySelector(".welcome-eyebrow");
+    const intro = box.querySelector(".welcome-text");
+    const buttons = box.querySelector(".welcome-buttons");
+    const footer = box.querySelector(".welcome-footer-note");
 
     if (!current) {
+        if (heading) heading.textContent = "Báo Mới Hằng Ngày";
+        if (eyebrow) eyebrow.textContent = "TIN TỨC MỖI NGÀY";
+        if (intro) intro.textContent = "Cập nhật những tin tức mới nhất mỗi ngày";
+        if (buttons) buttons.style.display = "flex";
+        if (footer) footer.style.display = "block";
 
-        const guestCard = document.createElement("div");
-
-        guestCard.className = "welcome-account-card";
-
-        guestCard.style.cursor = "default";
-
-        guestCard.innerHTML =
-            '<span class="welcome-account-avatar">👤</span>' +
-            '<span>' +
-            '<span class="welcome-account-name">Tài khoản khách</span>' +
-            '<span class="welcome-account-email">Chưa đăng nhập</span>' +
-            '</span>';
-
-        accounts.appendChild(guestCard);
-
-    } else {
-
-        accounts.appendChild(
-            createWelcomeAccountCard(current, true)
-        );
+        const accounts = document.createElement("section");
+        accounts.className = "welcome-accounts welcome-guest-state";
+        accounts.innerHTML = '<div class="welcome-account-column"><p class="welcome-current-label">TÀI KHOẢN ĐANG SỬ DỤNG</p><div class="welcome-account-card guest-card"><span class="welcome-account-avatar">G</span><span><span class="welcome-account-name">Tài khoản khách</span><span class="welcome-account-email">Chưa đăng nhập</span></span></div></div><div class="welcome-account-column welcome-guest-help"><p class="welcome-current-label">BẮT ĐẦU CÙNG DAILY NEWS</p><p>Đăng nhập để lưu bài viết, theo dõi chuyên mục yêu thích hoặc tạo tài khoản để gửi tin cho ban biên tập.</p><a class="welcome-link login" href="login.html">Đăng nhập</a><a class="welcome-link register" href="register.html">Tạo tài khoản mới</a></div>';
+        box.appendChild(accounts);
+        return;
     }
 
-    let others = users;
+    if (heading) heading.textContent = "Tài khoản & Chuyển đổi nhanh";
+    if (eyebrow) eyebrow.textContent = "QUẢN LÝ PHIÊN ĐĂNG NHẬP";
+    if (intro) intro.textContent = "Chuyển đổi giữa các tài khoản đã lưu trên thiết bị và theo dõi hoạt động đóng góp của bạn.";
+    if (buttons) buttons.style.display = "none";
+    if (footer) footer.style.display = "none";
 
-    if (current) {
+    const posts = getPosts();
+    const pendingCount = posts.filter(post => post.status === "pending").length;
+    const publishedCount = posts.filter(post => post.status === "published").length;
+    const accounts = document.createElement("section");
+    accounts.className = "welcome-accounts welcome-dashboard";
 
-        others = users.filter(function (user) {
-            return user.email !== current.email;
+    const left = document.createElement("div");
+    left.className = "welcome-panel welcome-saved-panel";
+    left.innerHTML = '<div class="welcome-panel-heading"><h2>Tài khoản đã lưu</h2><a href="register.html" class="welcome-add-account">＋ Thêm mới</a></div><div class="welcome-saved-list"></div><div class="welcome-panel-actions"><button type="button" class="welcome-logout">↪ Đăng xuất</button><button type="button" class="welcome-switch">Chuyển tài khoản</button></div>';
+    const list = left.querySelector(".welcome-saved-list");
+    users.forEach(function(user) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "welcome-saved-item" + (user.email === current.email ? " active" : "");
+        item.innerHTML = '<span class="welcome-radio"></span><span class="welcome-account-avatar">' + avatarHTML(user, "") + '</span><span class="welcome-account-copy"><strong>' + escapeHTML(user.name) + '</strong><small>' + escapeHTML(user.email) + '</small></span><span class="welcome-role">' + (user.role === "admin" ? "Admin" : "Độc giả") + '</span>';
+        item.addEventListener("click", function() {
+            if (user.email === current.email) return;
+            showAccountSelector([user], "index.html");
         });
-    }
+        list.appendChild(item);
+    });
 
+    const right = document.createElement("div");
+    right.className = "welcome-panel welcome-current-panel";
+    right.innerHTML = '<div class="welcome-profile"><span class="welcome-profile-avatar">' + avatarHTML(current, "") + '</span><div><span class="welcome-profile-kicker">ĐANG ĐĂNG NHẬP</span><h2>' + escapeHTML(current.name) + '</h2><p>' + escapeHTML(current.email) + '</p></div></div><div class="welcome-stats"><div><strong>' + pendingCount + '</strong><span>Bài viết chờ duyệt</span></div><div><strong>' + publishedCount + '</strong><span>Bài đã xuất bản</span></div></div><a class="welcome-dashboard-action" href="submit.html">▧ <span>Gửi bài viết mới</span><b>›</b></a>' + (isAdmin() ? '<a class="welcome-dashboard-action" href="admin.html">◷ <span>Khu vực quản trị (Admin)</span><b>›</b></a>' : '<a class="welcome-dashboard-action" href="index.html">⌂ <span>Đi đến trang chủ</span><b>›</b></a>');
 
-    if (others.length > 0) {
+    left.querySelector(".welcome-logout").addEventListener("click", confirmLogoutToWelcome);
+    left.querySelector(".welcome-switch").addEventListener("click", function() {
+        showAccountSelector(users, "index.html");
+    });
 
-        const otherWrap = document.createElement("div");
-
-        otherWrap.className = "welcome-other";
-
-
-        const otherLabel = document.createElement("p");
-
-        otherLabel.className = "welcome-other-label";
-
-        otherLabel.textContent = "Tài khoản khác";
-
-        otherWrap.appendChild(otherLabel);
-
-
-        others.forEach(function (user) {
-
-            otherWrap.appendChild(
-                createWelcomeAccountCard(user, false)
-            );
-
-        });
-
-
-        accounts.appendChild(otherWrap);
-    }
-
+    accounts.appendChild(left);
+    accounts.appendChild(right);
     box.appendChild(accounts);
 }
 
@@ -954,17 +928,8 @@ function createWelcomeAccountCard(user, isCurrent) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "welcome-account-card";
-    card.innerHTML =
-        '<span class="welcome-account-avatar">' + avatarHTML(user, "") + '</span>' +
-        '<span>' +
-        '<span class="welcome-account-name">' + escapeHTML(user.name) + (isCurrent ? " ✓" : "") + '</span>' +
-        '<span class="welcome-account-email">' + escapeHTML(user.email) + '</span>' +
-        '</span>';
-
-    card.addEventListener("click", function () {
-        showAccountSelector([user], "index.html");
-    });
-
+    card.innerHTML = '<span class="welcome-account-avatar">' + avatarHTML(user, "") + '</span><span><span class="welcome-account-name">' + escapeHTML(user.name) + (isCurrent ? " ✓" : "") + '</span><span class="welcome-account-email">' + escapeHTML(user.email) + '</span></span>';
+    card.addEventListener("click", function () { showAccountSelector([user], "index.html"); });
     return card;
 }
 
@@ -1242,6 +1207,25 @@ function renderAdminPosts() {
             return post.status === "published";
         });
 
+    const adminHeader = document.querySelector(".admin-header");
+    if (adminHeader) {
+        let tabs = adminHeader.querySelector(".admin-filter-pills");
+        if (!tabs) {
+            tabs = document.createElement("div");
+            tabs.className = "admin-filter-pills";
+            adminHeader.appendChild(tabs);
+        }
+        tabs.innerHTML = '<button type="button" class="active" data-target="pending">Chờ duyệt <b>' + pendingPosts.length + '</b></button><button type="button" data-target="published">Đã đăng <b>' + publishedPosts.length + '</b></button>';
+        tabs.querySelectorAll("button").forEach(function(button) {
+            button.addEventListener("click", function() {
+                tabs.querySelectorAll("button").forEach(item => item.classList.remove("active"));
+                button.classList.add("active");
+                const target = button.dataset.target === "pending" ? "#admin-pending" : "#admin-published";
+                const heading = container.querySelector(target);
+                if (heading) heading.scrollIntoView({behavior:"smooth", block:"start"});
+            });
+        });
+    }
 
     container.innerHTML = "";
 
@@ -1250,6 +1234,7 @@ function renderAdminPosts() {
 
     pendingTitle.className =
         "admin-section-title";
+    pendingTitle.id = "admin-pending";
 
     pendingTitle.textContent =
         "Bài viết chờ duyệt";
@@ -1384,6 +1369,7 @@ function renderAdminPosts() {
 
     publishedTitle.className =
         "admin-section-title mt-5";
+    publishedTitle.id = "admin-published";
 
     publishedTitle.textContent =
         "Bài viết đã đăng";

@@ -8,105 +8,45 @@
   <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/account.css">
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-  <div class="container">
-    <a class="navbar-brand" href="index.html">Tin Tức</a>
+<nav class="navbar navbar-expand-lg daily-navbar sticky-top"><div class="container daily-nav-inner">
+<a class="navbar-brand daily-brand" href="index.html"><span class="brand-dot"></span>Daily News</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMenu"><ul class="navbar-nav daily-nav-links"><li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li><li class="nav-item"><a class="nav-link" href="thoisu.html">Thời sự</a></li><li class="nav-item"><a class="nav-link" href="thegioi.html">Thế giới</a></li><li class="nav-item"><a class="nav-link" href="thethao.html">Thể thao</a></li><li class="nav-item"><a class="nav-link" href="giaitri.html">Giải trí</a></li><li class="nav-item"><a class="nav-link" href="congnghe.html">Công nghệ</a></li><li class="nav-item"><a class="nav-link" href="doisong.html">Đời sống</a></li></ul>
+<div class="daily-nav-actions"><a class="nav-action nav-action-quiet" href="login.html">Đăng nhập</a><a class="nav-action nav-action-primary" href="submit.html">✎ Gửi tin</a></div></div></div></nav>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
-
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-            Mục
-          </a>
-
-          <ul class="dropdown-menu">
-            <li>
-              <a class="dropdown-item" href="thoisu.html">
-                Thời sự
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="thegioi.html">
-                Thế giới
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="thethao.html">
-                Thể thao
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="giaitri.html">
-                Giải trí
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="congnghe.html">
-                Công nghệ
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="doisong.html">
-                Đời sống
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
-        <li class="nav-item"><a class="nav-link" href="submit.html">Gửi tin</a></li>
-        <li class="nav-item"><a class="nav-link" href="login.html">Đăng Nhập</a> </li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Đăng Ký</a> </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<div class="container mt-4">
-  <h2 class="mb-4">Danh sách tin tức</h2>
-
-  <div id="allPosts" class="row g-4">
+<main class="container home-container mt-4">
+  <div class="home-section-heading"><div><span class="section-eyebrow">DAILY NEWS / BẢN TIN MỚI</span><h1>Điểm tin hôm nay</h1><p>Tin tức nổi bật và những câu chuyện đáng chú ý trong ngày.</p></div><span class="home-date">CẬP NHẬT MỖI NGÀY</span></div>
+  <div class="home-layout">
+  <div id="allPosts" class="row g-4 home-news-grid">
     <!---Tin 1 -->
-    <div class="col-12 col-sm-6 col-lg-4">
+    <div class="col-12 col-sm-6 col-lg-4 home-featured">
       <div class="card h-100">
         <img src="../img/USS-Frank-E-Peterson-177595397-7781-2251-1775954307.webp">
-        <div class="card-body d-flex flex-column">
-          <h5 class="title-hover">Mỹ tuyên bố triển khai chiến dịch rà phá thủy lôi ở eo biển Hormuz</h5>
-          <p class="flex-grow-1">Mỹ điều tàu chiến qua eo biển Hormuz để mở đường cho chiến dịch rà phá mìn, trong khi Iran dọa sẽ "xử lý nghiêm" tàu quân sự ở đây.</p>
-          <a href="detail1.html" class="btn btn-primary mt-auto">Xem chi tiết</a>
-        </div>
+        <div class="card-body d-flex flex-column"><span class="news-kicker">THẾ GIỚI</span><h5 class="title-hover">Mỹ tuyên bố triển khai chiến dịch rà phá thủy lôi ở eo biển Hormuz</h5><p class="flex-grow-1">Mỹ điều tàu chiến qua eo biển Hormuz để mở đường cho chiến dịch rà phá mìn, trong khi Iran dọa sẽ "xử lý nghiêm" tàu quân sự ở đây.</p><a href="detail1.html" class="read-more-link">Đọc tiếp →</a></div>
       </div>
     </div>
     <!---Tin 2 -->
-    <div class="col-12 col-sm-6 col-lg-4">
+    <!---Tin 2 -->
+    <div class="col-12 col-sm-6 col-lg-4 home-secondary">
       <div class="card h-100">
         <img src="../img/202604111404024213-z7714414419-9638-8814-1775957072.webp">
         <div class="card-body d-flex flex-column">
-          <h5 class="title-hover">Quốc hội sẽ xem xét việc lập TP Đồng Nai trực thuộc Trung ương ngay trong tháng 4</h5>
+          <span class="news-kicker">THỜI SỰ</span><h5 class="title-hover">Quốc hội sẽ xem xét việc lập TP Đồng Nai trực thuộc Trung ương ngay trong tháng 4</h5>
           <p class="flex-grow-1">Quốc hội sẽ xem xét, thông qua dự thảo Nghị quyết xây dựng thành phố Đồng Nai trực thuộc Trung ương tại kỳ họp thứ nhất, dự kiến vào cuối tháng 4.</p>
           <a href="detail2.html" class="btn btn-primary mt-auto">Xem chi tiết</a>
         </div>
       </div>
     </div>
     <!---Tin 3 -->
-    <div class="col-12 col-sm-6 col-lg-4">
+    <div class="col-12 col-sm-6 col-lg-4 home-secondary">
       <div class="card h-100">
         <img src="../img/z7699644426199-d10515cd288ab05-3279-9741-1776342550.webp">
         <div class="card-body d-flex flex-column">
-          <h5 class="title-hover">Hàng không Việt mở rộng mạng bay quốc tế đón cao điểm hè</h5>
+          <span class="news-kicker">HẠ TẦNG & GIAO THÔNG</span><h5 class="title-hover">Hàng không Việt mở rộng mạng bay quốc tế đón cao điểm hè</h5>
           <p class="flex-grow-1">Các hãng hàng không Việt Nam đồng loạt mở thêm đường bay quốc tế tới Trung Quốc, Nhật Bản, Đông Nam Á và châu Âu, nhằm đón nhu cầu du lịch và giao thương tăng cao dịp hè 2026.</p>
           <a href="detail3.html" class="btn btn-primary mt-auto">Xem chi tiết</a>
         </div>
@@ -150,7 +90,9 @@
     </div>
 
   </div>
-</div>
+  <aside class="news-briefing"><div class="briefing-head"><h2>Tin vắn 24h</h2><span>CẬP NHẬT</span></div><article><time>14:15 · Hôm nay</time><h3>Đề xuất chuẩn hóa quy trình cấp phép tuyến vận tải thủy nội địa mới</h3></article><article><time>11:30 · Hôm nay</time><h3>Nhiều địa phương đẩy nhanh số hóa hồ sơ hành chính công trực tuyến</h3></article><article><time>09:05 · Hôm nay</time><h3>Khởi động tuần lễ kết nối doanh nghiệp công nghệ xanh tại TP.HCM</h3></article></aside>
+  </div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <footer class="footer mt-5">
